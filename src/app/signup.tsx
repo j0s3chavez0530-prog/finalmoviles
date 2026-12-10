@@ -17,6 +17,10 @@ export default function Signup() {
   const handleSignup = async () => {
     if (!nombres.trim() || !celular.trim() || !email.trim() || !password) {
       alert("Completa todos los campos..");
+      if (celular.length !== 9) {
+      alert("El celular debe tener 9 números");
+      return;
+    }
       return;
     }
     setLoading(true);
@@ -66,9 +70,10 @@ export default function Signup() {
           <Text style={styles.emailText}>Celular:</Text>
           <TextInput
             placeholder="Coloca tu Celular"
+            maxLength={9}
             style={styles.emailInput}
-            keyboardType="phone-pad"
-            onChangeText={setCelular}
+            keyboardType="number-pad"
+            onChangeText={(text) => setCelular(text.replace(/[^0-9]/g, ""))}
             value={celular}
           ></TextInput>
         </View>
