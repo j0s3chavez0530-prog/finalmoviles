@@ -144,7 +144,7 @@ export default function Productos() {
           style={[styles.button, { flex: 0, paddingHorizontal: 30 }]}
           onPress={() => router.push("/login")}
         >
-          <Text style={{ color: "white",font-size: 16, text-Align: "center"}}>Ir a Login</Text>
+          <Text style={{ color: "white" }}>Ir a Login</Text>
         </TouchableOpacity>
       </View>
     );
