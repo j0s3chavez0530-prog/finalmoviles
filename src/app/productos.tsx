@@ -126,8 +126,7 @@ export default function Productos() {
       console.log("Error al Eliminar", error);
     }
   };
-
-  // Al tocar un producto de la lista se llenan los campos para actualizar o eliminar
+  
   const seleccionar = (p: any) => {
     setCodigo(p.id);
     setNombre(p.Nombre ?? "");
@@ -145,7 +144,7 @@ export default function Productos() {
           style={[styles.button, { flex: 0, paddingHorizontal: 30 }]}
           onPress={() => router.push("/login")}
         >
-          <Text style={{ color: "white" }}>Ir a Login</Text>
+          <Text style={{ color: "white",font-size: 16, text-Align: "center"}}>Ir a Login</Text>
         </TouchableOpacity>
       </View>
     );
