@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signOut } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { useState } from "react";
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
@@ -34,8 +34,9 @@ export default function Signup() {
         alert("Tu cuenta se guardó, pero no se pudo guardar el perfil");
         return;
       }
-      alert("Cuenta creada correctamente");
-      router.replace("/inicio");
+      await signOut(auth);
+      alert("Cuenta creada correctamente. Ahora inicia sesión");
+      router.replace("/login");
     } catch (error) {
       alert(error instanceof Error ? error.message : "No se pudo crear la cuenta");
     } finally {
